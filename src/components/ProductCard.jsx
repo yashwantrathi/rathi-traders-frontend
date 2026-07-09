@@ -4,7 +4,7 @@ import { FiShoppingCart, FiHeart, FiStar, FiZap } from 'react-icons/fi'
 import { useCart } from '../context/CartContext'
 import API from '../utils/api'
 import toast from 'react-hot-toast'
-
+const BACKEND_URL = (import.meta.env.VITE_API_URL || '/api').replace('/api', '');
 const ProductCard = ({ product }) => {
   const { addToCart } = useCart()
   const [wishlisted, setWishlisted] = useState(false)
@@ -37,11 +37,14 @@ const ProductCard = ({ product }) => {
       {/* Image */}
       <div className="relative aspect-square bg-gradient-to-br from-orange-50 to-amber-50 dark:from-gray-800 dark:to-gray-750 overflow-hidden">
         <img
-          src={product.image ? `/uploads/${product.image}` : ''}
-          alt={product.name}
-          className="w-full h-full object-contain p-2 group-hover:scale-105 transition-transform duration-300"
-          onError={e => { e.target.style.display = 'none' }}
-        />
+  src={product.image ? `${BACKEND_URL}/uploads/${product.image}` : ''}
+  alt={product.name}
+  className="w-full h-full object-contain p-2 group-hover:scale-105 transition-transform duration-300"
+  onError={e => {
+    console.log("Image failed:", e.target.src);
+    e.target.style.display = 'none';
+  }}
+/>
         {discount > 0 && (
           <div className="badge-discount">{discount}% OFF</div>
         )}
